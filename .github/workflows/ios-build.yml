@@ -6,6 +6,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-15
@@ -61,6 +64,18 @@ jobs:
           sleep 10
           xcrun simctl io "$DEV" screenshot shots/02-after-35s.png
           xcrun simctl spawn "$DEV" log show --last 2m --predicate 'process == "App"' --style compact > shots/app-log.txt || true
+
+      - name: Save results to the ci-results branch (screenshots and logs only)
+        if: always()
+        run: |
+          mkdir -p /tmp/res && cp -r shots /tmp/res/ 2>/dev/null || true
+          grep -E "error:|warning:" build.log | head -200 > /tmp/res/build-issues.txt 2>/dev/null || true
+          tail -60 build.log > /tmp/res/build-tail.txt 2>/dev/null || true
+          cd /tmp/res
+          git init -q && git checkout -q -b ci-results
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add -A && git commit -q -m "CI results ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" ci-results
 
       - uses: actions/upload-artifact@v4
         if: always()
