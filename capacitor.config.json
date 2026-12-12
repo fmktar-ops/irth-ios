@@ -1,0 +1,19 @@
+{
+  "appId": "com.irth.heritage",
+  "appName": "إرث",
+  "webDir": "www",
+  "server": {
+    "hostname": "fmktar-ops.github.io",
+    "iosScheme": "capacitor"
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#F4EEE1",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#0B6E4F"
+    }
+  }
+}

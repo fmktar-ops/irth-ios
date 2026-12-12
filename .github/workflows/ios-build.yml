@@ -1,0 +1,72 @@
+# Builds the iPhone app on a cloud Mac (no Apple account needed) and takes a screenshot in the simulator.
+# Runs on every push and can be started by hand from the Actions tab.
+name: iOS build (simulator)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get the IRTH website (read only)
+        uses: actions/checkout@v4
+        with:
+          repository: fmktar-ops/UAE-Protocol
+          path: site
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install
+        run: npm ci
+
+      - name: Copy the website into the app and sync
+        run: |
+          node scripts/prepare-www.mjs site
+          npx cap sync ios
+          python3 scripts/add-widget.py
+
+      - name: Show Xcode and simulators
+        run: |
+          xcodebuild -version
+          xcrun simctl list devices available | grep -E "iPhone" | head -20
+
+      - name: Build for the simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tee build.log | grep -E "error:|warning: .*IrthWidget|BUILD (SUCCEEDED|FAILED)" || true
+          test -d build/Build/Products/Debug-iphonesimulator/App.app
+          test -d build/Build/Products/Debug-iphonesimulator/App.app/PlugIns/IrthWidget.appex
+
+      - name: Run in the simulator and take screenshots
+        run: |
+          DEV=$(xcrun simctl list devices available | grep -E "iPhone 1[6-9] Pro Max|iPhone 2[0-9] Pro Max|iPhone 1[6-9] Pro|iPhone 1[6-9]" | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          echo "Device: $DEV"
+          xcrun simctl boot "$DEV"
+          xcrun simctl bootstatus "$DEV" -b
+          xcrun simctl status_bar "$DEV" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 || true
+          xcrun simctl install "$DEV" build/Build/Products/Debug-iphonesimulator/App.app
+          xcrun simctl launch "$DEV" com.irth.heritage
+          sleep 25
+          mkdir -p shots
+          xcrun simctl io "$DEV" screenshot shots/01-launch.png
+          sleep 10
+          xcrun simctl io "$DEV" screenshot shots/02-after-35s.png
+          xcrun simctl spawn "$DEV" log show --last 2m --predicate 'process == "App"' --style compact > shots/app-log.txt || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-simulator-results
+          path: |
+            shots
+            build.log
+          retention-days: 14

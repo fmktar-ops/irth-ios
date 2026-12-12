@@ -1,0 +1,18 @@
+{
+  "name": "irth-ios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IRTH – Heritage and Identity: iOS app (Capacitor). The website and Android app are not affected by this folder.",
+  "scripts": {
+    "prepare-www": "node scripts/prepare-www.mjs",
+    "sync": "npm run prepare-www && npx cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/ios": "^9.0.0",
+    "@capacitor/local-notifications": "^9.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.0.0"
+  }
+}
