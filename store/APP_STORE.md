@@ -4,7 +4,7 @@
 **معرّف الويدجت:** com.irth.heritage.IrthWidget
 **الإصدار الأول:** 1.0.0 (رقم البناء 1)
 **الأجهزة:** iPhone فقط (iOS 16 أو أحدث)
-**الفئة الأساسية:** التعليم (Education) | **الفئة الثانوية:** مراجع (Reference)
+**الفئة الأساسية:** التعليم (Education) | **الفئة الثانوية:** السفر (Travel)، لأن التطبيق فيه معالم سياحية ومخطط رحلات وعبارات للزوار
 **البريد للدعم:** uae.protocol262@gmail.com
 **رابط الدعم (Support URL):** https://fmktar-ops.github.io/UAE-Protocol/
 **رابط سياسة الخصوصية:** https://fmktar-ops.github.io/UAE-Protocol/privacy.html
