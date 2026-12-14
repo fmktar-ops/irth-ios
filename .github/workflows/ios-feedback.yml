@@ -1,0 +1,26 @@
+# Downloads TestFlight crash reports and tester feedback into the ci-results branch (folder feedback/).
+name: TestFlight feedback
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyjwt cryptography
+      - name: Fetch
+        env:
+          RAW_P8: ${{ secrets.ASC_KEY_P8 }}
+          RAW_KID: ${{ secrets.ASC_KEY_ID }}
+          RAW_ISS: ${{ secrets.ASC_ISSUER_ID }}
+        run: python3 scripts/fetch-feedback.py
+      - name: Save to ci-results branch
+        run: |
+          git fetch -q origin ci-results && git worktree add -q /tmp/res origin/ci-results 2>/dev/null || { mkdir -p /tmp/res && cd /tmp/res && git init -q && cd -; }
+          rm -rf /tmp/res/feedback && cp -r feedback /tmp/res/
+          cd /tmp/res && git checkout -q -B ci-results
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add -A && git commit -q -m "TestFlight feedback ${GITHUB_RUN_ID}" || true
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" ci-results
