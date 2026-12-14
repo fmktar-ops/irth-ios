@@ -57,14 +57,14 @@ jobs:
           { echo "KID=$KID"; echo "ISS=$ISS"; echo "TEAMID=$TEAMID"; } >> "$GITHUB_ENV"
           echo "Secrets look valid."
       - name: Archive
+        # Archive without signing (a development profile would need a registered iPhone);
+        # the export step signs for the App Store with Apple's cloud-managed distribution certificate.
         run: |
           set -o pipefail
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
             -destination 'generic/platform=iOS' -archivePath build/App.xcarchive \
             DEVELOPMENT_TEAM="$TEAMID" CURRENT_PROJECT_VERSION="${{ github.event.inputs.build_number }}" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$HOME/private_keys/AuthKey_$KID.p8" \
-            -authenticationKeyID "$KID" -authenticationKeyIssuerID "$ISS" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             archive | tee archive.log | grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)"
       - name: Upload to App Store Connect
         run: |
