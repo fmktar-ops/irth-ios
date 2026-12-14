@@ -1,0 +1,75 @@
+# Runs the app on an older iOS simulator (default iOS 17.5, iPhone 11) and saves screenshots and any crash report
+# to the ci-results branch (folder compat/).
+name: iOS older-version check
+on:
+  workflow_dispatch:
+    inputs:
+      ios_version:
+        description: "Simulator iOS version"
+        default: "17.5"
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    steps:
+      - name: Select Xcode 26 or newer
+        run: |
+          X=$(ls -d /Applications/Xcode_2[6-9]*.app 2>/dev/null | grep -v -i beta | sort -V | tail -1)
+          sudo xcode-select -s "$X/Contents/Developer"; xcodebuild -version
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: fmktar-ops/UAE-Protocol
+          path: site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: |
+          node scripts/prepare-www.mjs site
+          npx cap sync ios
+          python3 scripts/add-widget.py
+      - name: Build (Release, simulator)
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tee build.log | grep -E "error:|BUILD (SUCCEEDED|FAILED)"
+      - name: Get the iOS ${{ github.event.inputs.ios_version }} simulator
+        run: |
+          mkdir -p compat
+          xcrun simctl list runtimes | tee compat/runtimes-before.txt
+          V="${{ github.event.inputs.ios_version }}"
+          if ! xcrun simctl list runtimes | grep -q "iOS $V"; then
+            xcodebuild -downloadPlatform iOS -buildVersion "$V" 2>&1 | tail -5 || true
+          fi
+          xcrun simctl list runtimes | tee compat/runtimes-after.txt
+      - name: Run and watch for a crash
+        run: |
+          V="${{ github.event.inputs.ios_version }}"
+          RT=$(xcrun simctl list runtimes | grep "iOS $V" | head -1 | sed -E 's/.* - (com\.apple\.CoreSimulator\.SimRuntime\.[^ ]+).*/\1/')
+          echo "runtime: $RT" | tee compat/result.txt
+          DT=$(xcrun simctl list devicetypes | grep -E "^iPhone 11 \(" | sed -E 's/.*\((com[^)]+)\).*/\1/')
+          DEV=$(xcrun simctl create "iPhone11-$V" "$DT" "$RT")
+          xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b
+          rm -rf ~/Library/Logs/DiagnosticReports/App* || true
+          xcrun simctl install "$DEV" build/Build/Products/Release-iphonesimulator/App.app
+          xcrun simctl launch --console-pty "$DEV" ae.irth.heritage > compat/console.txt 2>&1 &
+          sleep 30
+          xcrun simctl io "$DEV" screenshot compat/after-30s.png || true
+          if xcrun simctl spawn "$DEV" launchctl list | grep -q "ae.irth.heritage"; then echo "App still running after 30 s" | tee -a compat/result.txt; else echo "App NOT running after 30 s" | tee -a compat/result.txt; fi
+          xcrun simctl spawn "$DEV" log show --last 3m --predicate 'process == "App" OR eventMessage CONTAINS "ae.irth.heritage"' --style compact > compat/app-log.txt || true
+          cp ~/Library/Logs/DiagnosticReports/App* compat/ 2>/dev/null || true
+          ls compat
+      - name: Save to ci-results branch
+        if: always()
+        run: |
+          git fetch -q origin ci-results && git worktree add -q /tmp/res origin/ci-results
+          rm -rf /tmp/res/compat && cp -r compat /tmp/res/ 2>/dev/null || true
+          grep -E "error:" build.log | head -50 > /tmp/res/compat/build-errors.txt 2>/dev/null || true
+          cd /tmp/res && git checkout -q -B ci-results
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add -A && git commit -q -m "Compat check ${GITHUB_RUN_ID}" || true
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" ci-results
