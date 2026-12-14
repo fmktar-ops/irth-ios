@@ -1,7 +1,7 @@
 # إرث – تراث وهوية | بيانات متجر Apple (App Store Connect)
 
-**معرّف الحزمة (Bundle ID):** com.irth.heritage
-**معرّف الويدجت:** com.irth.heritage.IrthWidget
+**معرّف الحزمة (Bundle ID):** ae.irth.heritage (نسخة الآيفون فقط. com.irth.heritage كان محجوزًا عند أبل، وتطبيق أندرويد يبقى com.irth.heritage)
+**معرّف الويدجت:** ae.irth.heritage.IrthWidget
 **الإصدار الأول:** 1.0.0 (رقم البناء 1)
 **الأجهزة:** iPhone فقط (iOS 16 أو أحدث)
 **الفئة الأساسية:** التعليم (Education) | **الفئة الثانوية:** السفر (Travel)، لأن التطبيق فيه معالم سياحية ومخطط رحلات وعبارات للزوار

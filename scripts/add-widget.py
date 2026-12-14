@@ -115,7 +115,7 @@ def cfg(key, name):
             "\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 16.0;\n"
             "\t\t\t\tLD_RUNPATH_SEARCH_PATHS = (\n\t\t\t\t\t\"$(inherited)\",\n\t\t\t\t\t\"@executable_path/Frameworks\",\n\t\t\t\t\t\"@executable_path/../../Frameworks\",\n\t\t\t\t);\n"
             "\t\t\t\tMARKETING_VERSION = 1.0.0;\n"
-            "\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = com.irth.heritage.IrthWidget;\n"
+            "\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = ae.irth.heritage.IrthWidget;\n"
             "\t\t\t\tPRODUCT_NAME = \"$(TARGET_NAME)\";\n"
             "\t\t\t\tSDKROOT = iphoneos;\n"
             "\t\t\t\tSKIP_INSTALL = YES;\n"

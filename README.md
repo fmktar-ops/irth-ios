@@ -22,7 +22,7 @@
 
 ## المرحلة 2: بعد ما تجهز وتدفع
 1. سجّل في برنامج مطوري أبل: https://developer.apple.com/programs/enroll/
-2. في App Store Connect: **Apps ← +** ← New App، واختر Bundle ID ‏`com.irth.heritage` (إذا ما طلع، سجله أول من Certificates, Identifiers & Profiles، ومعه `com.irth.heritage.IrthWidget`).
+2. في App Store Connect: **Apps ← +** ← New App، واختر Bundle ID ‏`ae.irth.heritage` (إذا ما طلع، سجله أول من Certificates, Identifiers & Profiles، ومعه `ae.irth.heritage.IrthWidget`).
 3. أنشئ مفتاح API: App Store Connect ← Users and Access ← Integrations ← App Store Connect API ← Generate. الصلاحية: App Manager. نزّل ملف ‎.p8 (ينزل مرة وحدة بس).
 4. في مستودع irth-ios: Settings ← Secrets and variables ← Actions، وأضف:
    - `APPLE_TEAM_ID`: رقم الفريق من صفحة حسابك في developer.apple.com

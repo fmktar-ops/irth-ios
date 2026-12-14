@@ -57,7 +57,7 @@ jobs:
           xcrun simctl bootstatus "$DEV" -b
           xcrun simctl status_bar "$DEV" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 || true
           xcrun simctl install "$DEV" build/Build/Products/Debug-iphonesimulator/App.app
-          xcrun simctl launch "$DEV" com.irth.heritage
+          xcrun simctl launch "$DEV" ae.irth.heritage
           sleep 25
           mkdir -p shots
           xcrun simctl io "$DEV" screenshot shots/01-launch.png
