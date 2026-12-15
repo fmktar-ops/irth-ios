@@ -2,7 +2,7 @@
 
 **معرّف الحزمة (Bundle ID):** ae.irth.heritage (نسخة الآيفون فقط. com.irth.heritage كان محجوزًا عند أبل، وتطبيق أندرويد يبقى com.irth.heritage)
 **معرّف الويدجت:** ae.irth.heritage.IrthWidget
-**الإصدار الأول:** 1.0.0 (رقم البناء 1)
+**الإصدار الأول:** 1.0.0 (أرسل البناء 3 للمراجعة)
 **الأجهزة:** iPhone فقط (iOS 16 أو أحدث)
 **الفئة الأساسية:** التعليم (Education) | **الفئة الثانوية:** السفر (Travel)، لأن التطبيق فيه معالم سياحية ومخطط رحلات وعبارات للزوار
 **البريد للدعم:** uae.protocol262@gmail.com
@@ -35,7 +35,8 @@
 • المفردات والأمثال: أكثر من 1700 كلمة إماراتية و466 مثلًا شعبيًا مع معانيها.
 • إرث زايد والهوية الوطنية: أقوال الشيخ زايد والشيخ محمد بن زايد، وحكاية الاتحاد والمناسبات الوطنية.
 • الأكلات والألعاب والفنون الشعبية، والدرور، والمعالم.
-• المساعد الذكي: اسأل بكلامك بالعربي أو الإنجليزي، ويجيبك من محتوى التطبيق مع المصدر.
+• للسياح: 129 معلمًا سياحيًا و28 موقعًا أثريًا في كل الإمارات، مع الخريطة، ومخطط رحلات جاهز من يوم إلى 5 أيام.
+• سيف، المساعد الذكي: اسأله بكلامك بالعربي أو الإنجليزي، ويجيبك من محتوى التطبيق مع المصدر.
 
 مزايا الآيفون:
 • يعمل بدون إنترنت: كل المحتوى داخل التطبيق.
@@ -53,7 +54,8 @@ What you will find:
 • Words and sayings: more than 1,700 Emirati words and 466 traditional sayings with their meanings.
 • Zayed’s legacy and national identity: words of Sheikh Zayed and Sheikh Mohamed bin Zayed, the Union story and national days.
 • Traditional food, games, folk arts, the Drur calendar and landmarks.
-• Smart helper: ask in your own words in Arabic or English, and get the answer from the app’s content with its source.
+• For tourists: 129 landmarks and 28 archaeological sites across the Emirates, with maps, and a ready trip planner for 1 to 5 days.
+• Saif, the smart helper: ask in your own words in Arabic or English, and get the answer from the app’s content with its source.
 
 On iPhone:
 • Works offline: all content is inside the app.
