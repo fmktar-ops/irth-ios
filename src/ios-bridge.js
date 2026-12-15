@@ -147,6 +147,9 @@
     + ".irth-ios-offer-b [data-yes]{background:#DFA74F;color:#0F3D3E}.irth-ios-offer-b [data-no]{background:rgba(255,255,255,.12);color:#F4EEE1}";
   document.head.appendChild(st);
 
+  // No pinch or double-tap zoom inside the app
+  document.addEventListener("gesturestart", function (e) { e.preventDefault(); }, { passive: false });
+  try { document.documentElement.style.touchAction = "manipulation"; } catch (e) {}
   LS("ios-visits", String(parseInt(LS("ios-visits") || "0", 10) + 1));
   syncPerm().then(function () { scheduleAll(); setTimeout(offer, 25000); });
   document.addEventListener("visibilitychange", function () { if (!document.hidden) scheduleAll(); });

@@ -42,6 +42,9 @@ if (!html.includes(hash)) { console.error("Could not update the Content-Security
 
 // The service worker is for the website only; the app already has every file inside it.
 html = html.replace(/<link rel="manifest"[^>]*>/, "");
+// iOS app only: no pinch zoom and no automatic zoom when a text field is focused (the website keeps zoom for accessibility).
+html = html.replace(/<meta name="viewport"[^>]*>/, '<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">');
+if (!/maximum-scale=1\.0/.test(html)) throw new Error("viewport meta not replaced");
 if (!html.includes("</body>")) { console.error("index.html has no </body>."); process.exit(1); }
 html = html.replace(/<\/body>(?![\s\S]*<\/body>)/, "<script>" + bridge + "</script>\n</body>");
 fs.writeFileSync(path.join(OUT, "index.html"), html);
