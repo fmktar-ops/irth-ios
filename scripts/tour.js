@@ -65,6 +65,8 @@
     await marker();
     console.log("TOUR finished");
     window.__tourDone = true;
+    // Green screen = the recording can stop (the workflow watches for it).
+    const g = document.createElement("div"); g.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:#00ff00"; document.body.appendChild(g);
   }
   if (document.readyState === "complete") run(); else window.addEventListener("load", run);
 })();
