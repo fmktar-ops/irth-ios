@@ -28,7 +28,9 @@ for (const f of fs.readdirSync(SITE)) {
   copied++;
 }
 
-const bridge = fs.readFileSync(path.resolve("src/ios-bridge.js"), "utf8");
+let bridge = fs.readFileSync(path.resolve("src/ios-bridge.js"), "utf8");
+// Screen-recording builds only (IRTH_TOUR=1 in the tour workflow): add the automatic screen tour.
+if (process.env.IRTH_TOUR === "1") { bridge += "\n" + fs.readFileSync(path.resolve("scripts/tour.js"), "utf8"); console.log("tour added (recording build)"); }
 const hash = "'sha256-" + crypto.createHash("sha256").update(bridge, "utf8").digest("base64") + "'";
 let html = fs.readFileSync(path.join(OUT, "index.html"), "utf8");
 

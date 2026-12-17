@@ -1,0 +1,70 @@
+/* IRTH screen tour: CI recording builds only (prepare-www.mjs adds it when IRTH_TOUR=1). Never in the App Store build.
+   Visits every screen, scrolls it slowly, and shows a 0.5 s magenta frame between screens so the video can be cut. */
+(function () {
+  try {
+    localStorage.setItem("ios-notif-offered", "1");   // no notification offer during the recording
+    if (localStorage.getItem("onboarding-seen") !== "true" || localStorage.getItem("app-lang") !== "ar") {
+      localStorage.setItem("onboarding-seen", "true"); localStorage.setItem("app-lang", "ar");
+      location.reload(); return;
+    }
+  } catch (e) {}
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const content = () => document.getElementById("content");
+  const clean = () => { const o = document.getElementById("eventVideoOverlay"); if (o) o.remove(); };
+  async function marker() {
+    const m = document.createElement("div");
+    m.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:#ff00ff";
+    document.body.appendChild(m); await wait(500); m.remove(); await wait(150);
+  }
+  async function scrollThrough(maxMs) {
+    const c = content(); if (!c) return wait(1500);
+    c.scrollTop = 0; await wait(1400);
+    const total = c.scrollHeight - c.clientHeight;
+    if (total < 40) return wait(1600);
+    const speed = 0.42;                     // pixels per millisecond
+    const dur = Math.min(maxMs, Math.max(3500, total / speed));
+    const t0 = performance.now();
+    await new Promise(res => { (function step(now) {
+      const k = Math.min(1, (now - t0) / dur); const e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2;
+      c.scrollTop = e * total; if (k < 1) requestAnimationFrame(step); else res();
+    })(t0); });
+    await wait(900);
+  }
+  function go(tab, section, cat) {
+    clean(); currentTab = tab; heritageSection = section === undefined ? null : section; catDetail = cat || null; render();
+  }
+  async function run() {
+    await wait(3500); clean();
+    const steps = [];
+    steps.push(["home", () => go("home")]);
+    steps.push(["categories", () => go("categories")]);
+    steps.push(["category_detail", () => { go("categories"); const b = document.querySelector("[data-open-cat]"); if (b) b.click(); else go("categories", null, Object.keys(protocolData)[0]); }]);
+    steps.push(["tourist", () => go("tourist")]);
+    steps.push(["heritage", () => go("heritage", null)]);
+    const keys = [...heritageMenu, ...nationalIdentityMenu, ...zayedLegacyMenu, ...activitiesMenu].map(o => o.key);
+    keys.forEach(k => steps.push([k, () => go("heritage", k)]));
+    steps.push(["favorites", () => go("favorites")]);
+    await marker();
+    for (const [name, open] of steps) {
+      try { open(); } catch (e) { console.log("TOUR fail " + name + " " + e.message); }
+      await scrollThrough(14000);
+      console.log("TOUR done " + name);
+      await marker();
+    }
+    // Saif: open the assistant and ask two of its suggested questions.
+    try {
+      go("home"); await wait(1200);
+      const fab = document.querySelector(".ai-fab"); if (fab) fab.click(); await wait(1800);
+      for (let i = 0; i < 2; i++) {
+        const chip = document.querySelectorAll("[data-chat-suggest], .chat-chip")[i === 0 ? 0 : 0];
+        if (chip) chip.click(); await wait(4500);
+      }
+      await scrollThrough(6000);
+    } catch (e) { console.log("TOUR fail saif " + e.message); }
+    console.log("TOUR done saif");
+    await marker();
+    console.log("TOUR finished");
+    window.__tourDone = true;
+  }
+  if (document.readyState === "complete") run(); else window.addEventListener("load", run);
+})();
