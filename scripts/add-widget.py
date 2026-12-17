@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
 """Adds the «عبارة اليوم» widget extension and the privacy manifest to ios/App/App.xcodeproj.
 Safe to run again: it does nothing if the widget target is already there.
-Also: iPhone only, version 1.0.0 (1)."""
+Also: iPhone only, and the version from app-version.txt (one place to change it)."""
 import re, sys, pathlib
 
 P = pathlib.Path(__file__).resolve().parent.parent / "ios/App/App.xcodeproj/project.pbxproj"
 s = P.read_text()
+VERSION = (pathlib.Path(__file__).resolve().parent.parent / "app-version.txt").read_text().strip()
+assert re.fullmatch(r"\d+\.\d+(\.\d+)?", VERSION), VERSION
 
 def settings(target_key_list):
     pass
 
 # App target: iPhone only and version numbers (every App build configuration)
 s = s.replace("TARGETED_DEVICE_FAMILY = \"1,2\";", "TARGETED_DEVICE_FAMILY = 1;")
-s = re.sub(r"MARKETING_VERSION = [^;]+;", "MARKETING_VERSION = 1.0.0;", s)
+s = re.sub(r"MARKETING_VERSION = [^;]+;", "MARKETING_VERSION = " + VERSION + ";", s)
 
 if "IrthWidget" in s:
     P.write_text(s); print("widget already present; settings refreshed"); sys.exit(0)
@@ -114,7 +116,7 @@ def cfg(key, name):
             "\t\t\t\tINFOPLIST_FILE = IrthWidget/Info.plist;\n"
             "\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 16.0;\n"
             "\t\t\t\tLD_RUNPATH_SEARCH_PATHS = (\n\t\t\t\t\t\"$(inherited)\",\n\t\t\t\t\t\"@executable_path/Frameworks\",\n\t\t\t\t\t\"@executable_path/../../Frameworks\",\n\t\t\t\t);\n"
-            "\t\t\t\tMARKETING_VERSION = 1.0.0;\n"
+            "\t\t\t\tMARKETING_VERSION = " + VERSION + ";\n"
             "\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = ae.irth.heritage.IrthWidget;\n"
             "\t\t\t\tPRODUCT_NAME = \"$(TARGET_NAME)\";\n"
             "\t\t\t\tSDKROOT = iphoneos;\n"
