@@ -11,10 +11,17 @@
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const content = () => document.getElementById("content");
   const clean = () => { const o = document.getElementById("eventVideoOverlay"); if (o) o.remove(); };
-  async function marker() {
+  // Marker between screens: top half magenta; bottom half 6 black/white bars = the screen number in binary
+  // (left bar = 32). Held 1.2 s, so the video can be cut and named even if one marker is lost.
+  async function marker(n) {
     const m = document.createElement("div");
-    m.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:#ff00ff";
-    document.body.appendChild(m); await wait(500); m.remove(); await wait(150);
+    m.style.cssText = "position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;direction:ltr";
+    let bars = "";
+    for (let i = 5; i >= 0; i--) bars += '<div style="flex:1;background:' + ((n >> i) & 1 ? "#fff" : "#000") + '"></div>';
+    m.innerHTML = '<div style="flex:1;background:#ff00ff"></div><div style="flex:1;display:flex">' + bars + "</div>";
+    document.body.appendChild(m);
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    await wait(1200); m.remove(); await wait(200);
   }
   async function scrollThrough(maxMs) {
     const c = content(); if (!c) return wait(1500);
@@ -44,12 +51,13 @@
     const keys = [...heritageMenu, ...nationalIdentityMenu, ...zayedLegacyMenu, ...activitiesMenu].map(o => o.key);
     keys.forEach(k => steps.push([k, () => go("heritage", k)]));
     steps.push(["favorites", () => go("favorites")]);
-    await marker();
+    let n = 1;
+    await marker(n);
     for (const [name, open] of steps) {
       try { open(); } catch (e) { console.log("TOUR fail " + name + " " + e.message); }
       await scrollThrough(14000);
       console.log("TOUR done " + name);
-      await marker();
+      await marker(++n);
     }
     // Saif: open the assistant and ask two of its suggested questions.
     try {
@@ -62,7 +70,7 @@
       await scrollThrough(6000);
     } catch (e) { console.log("TOUR fail saif " + e.message); }
     console.log("TOUR done saif");
-    await marker();
+    await marker(++n);
     console.log("TOUR finished");
     window.__tourDone = true;
     // Green screen = the recording can stop (the workflow watches for it).
