@@ -1,0 +1,27 @@
+# App Store version through the App Store Connect API (no browser).
+# mode=prepare: create the version if missing, attach the build, write What's New from store/whats-new/*.txt. Submits nothing.
+# mode=submit : send the prepared version to App Review (run only after the owner approves the summary).
+name: App Store version (prepare / submit)
+on:
+  workflow_dispatch:
+    inputs:
+      version: {description: "Version, e.g. 1.0.2", required: true}
+      build: {description: "Build number, e.g. 6", required: true}
+      mode: {description: "prepare or submit", required: true, default: "prepare"}
+jobs:
+  asc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyjwt cryptography
+      - name: App Store Connect
+        env:
+          RAW_P8: ${{ secrets.ASC_KEY_P8 }}
+          RAW_KID: ${{ secrets.ASC_KEY_ID }}
+          RAW_ISS: ${{ secrets.ASC_ISSUER_ID }}
+          VERSION: ${{ github.event.inputs.version }}
+          BUILD: ${{ github.event.inputs.build }}
+          MODE: ${{ github.event.inputs.mode }}
+        run: |
+          export NOTES_AR="$(cat store/whats-new/ar.txt)" NOTES_EN="$(cat store/whats-new/en.txt)"
+          python3 scripts/asc-submit.py

@@ -1,0 +1,5 @@
+Saif, the smart assistant, now restarts the conversation in the app language when you switch it, and lists an area's places when you ask about a city such as Al Ain.
+The app opens in Chinese automatically when your device language is Chinese.
+Fixed the letter filter in Heritage Words after switching languages.
+Completed Chinese translations in the trip planner and other sections.
+Accessibility improvements.
