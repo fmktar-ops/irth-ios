@@ -8,6 +8,9 @@ on:
       device:
         description: "Simulator iPhone model"
         default: "iPhone 17 Pro Max"
+      plan:
+        description: "all (every screen) or occasions (3 clips: list, Eid, weddings)"
+        default: "all"
       from_run:
         description: "Optional: cut the recording of an earlier run (its run ID) instead of recording again"
         default: ""
@@ -51,7 +54,7 @@ jobs:
         run: |
           set -o pipefail
           npm ci
-          IRTH_TOUR=1 node scripts/prepare-www.mjs site
+          IRTH_TOUR=1 IRTH_TOUR_PLAN="${{ github.event.inputs.plan == 'all' && '' || github.event.inputs.plan }}" node scripts/prepare-www.mjs site
           npx cap sync ios
           python3 scripts/add-widget.py
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
@@ -90,7 +93,8 @@ jobs:
           ls -la tour
       - name: Cut into one clip per screen
         run: |
-          python3 scripts/split-tour.py tour/tour.mp4 clips scripts/tour-names.json
+          N=scripts/tour-names.json; [ "${{ github.event.inputs.plan }}" = "occasions" ] && N=scripts/tour-names-occasions.json
+          python3 scripts/split-tour.py tour/tour.mp4 clips $N
           ls -la clips | head -60
       - name: Save clips to the tour-videos branch
         run: |

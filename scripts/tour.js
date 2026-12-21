@@ -40,7 +40,39 @@
   function go(tab, section, cat) {
     clean(); currentTab = tab; heritageSection = section === undefined ? null : section; catDetail = cat || null; render();
   }
+  // Occasions plan (IRTH_TOUR_PLAN=occasions): 3 clips for ads.
+  // 1: the occasions list scrolled slowly. 2 and 3: from the list, scroll to an occasion, open it, scroll its page.
+  async function glide(to, ms) {
+    const c = content(); if (!c) return; const from = c.scrollTop, t0 = performance.now();
+    await new Promise(res => { (function step(now) { const k = Math.min(1, (now - t0) / ms), e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2;
+      c.scrollTop = from + (to - from) * e; if (k < 1) requestAnimationFrame(step); else res(); })(t0); });
+  }
+  async function openOccasion(name) {
+    go("categories"); content().scrollTop = 0; await wait(1800);
+    const card = [...document.querySelectorAll("[data-open-cat]")].find(e => e.dataset.openCat === name);
+    if (!card) { console.log("TOUR fail no card " + name); return; }
+    const c = content(), top = card.getBoundingClientRect().top - c.getBoundingClientRect().top + c.scrollTop;
+    const target = Math.max(0, Math.min(top - c.clientHeight * 0.35, c.scrollHeight - c.clientHeight));
+    if (target > 20) await glide(target, 1600);
+    await wait(900); card.click(); await wait(2200);
+    const c2 = content(); const total = c2.scrollHeight - c2.clientHeight;
+    if (total > 40) await glide(total, Math.min(12000, Math.max(4000, total / 0.35)));
+    await wait(1200);
+  }
+  async function runOccasions() {
+    await wait(9000); clean(); go("categories"); await wait(2500);
+    let n = 1; await marker(n);
+    content().scrollTop = 0; await wait(1500);
+    const c = content(), total = c.scrollHeight - c.clientHeight;
+    await glide(total, Math.min(12000, Math.max(5000, total / 0.25))); await wait(1000); await glide(0, 2500); await wait(1000);
+    await marker(++n);
+    await openOccasion("مناسبة العيد"); await marker(++n);
+    await openOccasion("الأعراس والخطوبة"); await marker(++n);
+    console.log("TOUR finished"); window.__tourDone = true;
+    const g = document.createElement("div"); g.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:#00ff00"; document.body.appendChild(g);
+  }
   async function run() {
+    if (window.IRTH_TOUR_PLAN === "occasions") return runOccasions();
     await wait(3500); clean();
     const steps = [];
     steps.push(["home", () => go("home")]);
