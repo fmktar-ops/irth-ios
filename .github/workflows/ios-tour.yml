@@ -9,7 +9,7 @@ on:
         description: "Simulator iPhone model"
         default: "iPhone 17 Pro Max"
       plan:
-        description: "all (every screen) or occasions (3 clips: list, Eid, weddings)"
+        description: "all (every screen), occasions (3 clips: list, Eid, weddings) or drur (4 clips: open, scroll, the four hundreds, seasons)"
         default: "all"
       from_run:
         description: "Optional: cut the recording of an earlier run (its run ID) instead of recording again"
@@ -93,7 +93,7 @@ jobs:
           ls -la tour
       - name: Cut into one clip per screen
         run: |
-          N=scripts/tour-names.json; [ "${{ github.event.inputs.plan }}" = "occasions" ] && N=scripts/tour-names-occasions.json
+          N=scripts/tour-names.json; P="${{ github.event.inputs.plan }}"; [ -f "scripts/tour-names-$P.json" ] && N="scripts/tour-names-$P.json"
           python3 scripts/split-tour.py tour/tour.mp4 clips $N
           ls -la clips | head -60
       - name: Save clips to the tour-videos branch

@@ -71,8 +71,52 @@
     console.log("TOUR finished"); window.__tourDone = true;
     const g = document.createElement("div"); g.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:#00ff00"; document.body.appendChild(g);
   }
+  // Drur plan (IRTH_TOUR_PLAN=drur): 4 clips for ads.
+  // 1: heritage list, glide to the Drur card, open it. 2: the Drur page scrolled slowly.
+  // 3: the four "hundreds" opened one after another. 4: the seasons card.
+  const offsetIn = el => { const c = content(); return el.getBoundingClientRect().top - c.getBoundingClientRect().top + c.scrollTop; };
+  const clampTop = y => { const c = content(); return Math.max(0, Math.min(y, c.scrollHeight - c.clientHeight)); };
+  async function runDrur() {
+    await wait(9000); clean(); go("heritage", null); await wait(2500);
+    let n = 1; await marker(n);
+    go("heritage", null); content().scrollTop = 0; await wait(1800);
+    const card = document.querySelector('[data-open-heritage="drur"]');
+    if (card) { const t = clampTop(offsetIn(card) - content().clientHeight * 0.35); if (t > 20) await glide(t, 1800); await wait(900); card.click(); }
+    else { console.log("TOUR fail no drur card"); go("heritage", "drur"); }
+    await wait(4000);
+    await marker(++n);
+    go("heritage", "drur"); content().scrollTop = 0; await wait(1800);
+    let c = content(), total = c.scrollHeight - c.clientHeight;
+    await glide(total, Math.min(14000, Math.max(6000, total / 0.3))); await wait(1000); await glide(0, 2500); await wait(1000);
+    await marker(++n);
+    go("heritage", "drur"); content().scrollTop = 0; await wait(1500);
+    const hs = [...content().querySelectorAll("details.heritage-card")];
+    hs.forEach(d => d.open = false); await wait(300);
+    if (hs[0]) { await glide(clampTop(offsetIn(hs[0]) - 90), 1600); await wait(800); }
+    for (const d of hs) {
+      await glide(clampTop(offsetIn(d) - 90), 900); await wait(500);
+      d.querySelector("summary").click(); await wait(1800);
+      const end = clampTop(offsetIn(d) + d.offsetHeight - content().clientHeight + 40);
+      if (end > content().scrollTop + 20) { await glide(end, Math.min(5000, Math.max(2200, (end - content().scrollTop) / 0.3))); await wait(800); }
+      await glide(clampTop(offsetIn(d) - 90), 900);
+      d.querySelector("summary").click(); await wait(900);
+    }
+    await wait(600);
+    await marker(++n);
+    go("heritage", "drur"); content().scrollTop = 0; await wait(1200);
+    const sc = [...content().querySelectorAll(".heritage-card")].find(e => /مواسم وأنواء/.test(e.textContent));
+    if (sc) { await glide(clampTop(offsetIn(sc) - 90), 2200); await wait(2500);
+      const end = clampTop(offsetIn(sc) + sc.offsetHeight - content().clientHeight + 40);
+      if (end > content().scrollTop + 20) await glide(end, Math.min(8000, Math.max(3000, (end - content().scrollTop) / 0.25)));
+      await wait(2000); }
+    else console.log("TOUR fail no seasons card");
+    await marker(++n);
+    console.log("TOUR finished"); window.__tourDone = true;
+    const g = document.createElement("div"); g.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:#00ff00"; document.body.appendChild(g);
+  }
   async function run() {
     if (window.IRTH_TOUR_PLAN === "occasions") return runOccasions();
+    if (window.IRTH_TOUR_PLAN === "drur") return runDrur();
     await wait(3500); clean();
     const steps = [];
     steps.push(["home", () => go("home")]);
