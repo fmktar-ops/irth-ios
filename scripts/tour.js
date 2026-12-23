@@ -80,10 +80,12 @@
     await wait(9000); clean(); go("heritage", null); await wait(2500);
     let n = 1; await marker(n);
     go("heritage", null); content().scrollTop = 0; await wait(1800);
+    // Keep the screen moving: a static screen may record no frames and shorten the clip.
     const card = document.querySelector('[data-open-heritage="drur"]');
-    if (card) { const t = clampTop(offsetIn(card) - content().clientHeight * 0.35); if (t > 20) await glide(t, 1800); await wait(900); card.click(); }
+    await glide(clampTop(420), 2600); await wait(400);
+    if (card) { await glide(clampTop(offsetIn(card) - content().clientHeight * 0.35), 2000); await wait(700); card.click(); }
     else { console.log("TOUR fail no drur card"); go("heritage", "drur"); }
-    await wait(4000);
+    await wait(1200); await glide(clampTop(260), 3000); await glide(0, 1800); await wait(500);
     await marker(++n);
     go("heritage", "drur"); content().scrollTop = 0; await wait(1800);
     let c = content(), total = c.scrollHeight - c.clientHeight;
