@@ -35,6 +35,14 @@ while k < len(tags):
     vals = [t for t in tags[k:j + 1]]
     runs.append((max(set(vals), key=vals.count), k, j)); k = j + 1
 print("frames", len(tags), "seconds", round(len(tags) / FPS, 1), "markers", [r[0] for r in runs])
+# Recording started late and missed the first marker: the part before the first marker found is the previous clip.
+if runs and runs[0][0] > 1 and runs[0][1] / FPS > 1.5:
+    n0 = runs[0][0] - 1
+    nm = (names[n0 - 1] if 1 <= n0 <= len(names) else f"extra{n0}") + "_from_start"
+    fn = os.path.join(out, f"{n0:02d}_{nm}.mp4")
+    b = runs[0][1] / FPS - 0.07
+    subprocess.check_call([FF, "-v", "error", "-y", "-i", cfr, "-t", f"{b:.3f}", "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", fn])
+    print(fn, round(b, 1))
 for (n, a0, a1), (n2, b0, b1) in zip(runs, runs[1:]):
     a = (a1 + 1) / FPS + 0.1; b = b0 / FPS - 0.07
     if b - a < 0.8: continue
