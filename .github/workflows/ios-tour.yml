@@ -34,7 +34,7 @@ jobs:
           name: ios-tour
           run-id: ${{ github.event.inputs.from_run }}
           github-token: ${{ github.token }}
-          path: .
+          path: tour
       - name: Select Xcode 26 or newer
         if: ${{ github.event.inputs.from_run == '' }}
         run: |
