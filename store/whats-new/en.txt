@@ -1,5 +1,5 @@
-Saif, the smart assistant, now restarts the conversation in the app language when you switch it, and lists an area's places when you ask about a city such as Al Ain.
-The app opens in Chinese automatically when your device language is Chinese.
-Fixed the letter filter in Heritage Words after switching languages.
-Completed Chinese translations in the trip planner and other sections.
-Accessibility improvements.
+What's new in this update:
+- New film "Zayed's Legacy: A Museum in Your Pocket": a tour of 12 sections of Sheikh Zayed's legacy.
+- New film "Al Drur: Our Ancestors' Calendar": how our elders read the seasons of the sea, farming, wind and rain.
+- Added the "Day of Determination" (28 February), with 2027 declared the "Year of Determination".
+- General improvements and fixes.
