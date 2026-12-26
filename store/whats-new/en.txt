@@ -1,5 +1,5 @@
 What's new in this update:
-- New film "Zayed's Legacy: A Museum in Your Pocket": a tour of 12 sections of Sheikh Zayed's legacy.
-- New film "Al Drur: Our Ancestors' Calendar": how our elders read the seasons of the sea, farming, wind and rain.
+- New film "Zayed’s Legacy: A Museum in Your Pocket": a tour of 12 sections of Sheikh Zayed's legacy.
+- New film "Al Drur: The Star Calendar of Our Ancestors": how our elders read the seasons of the sea, farming, wind and rain.
 - Added the "Day of Determination" (28 February), with 2027 declared the "Year of Determination".
 - General improvements and fixes.
