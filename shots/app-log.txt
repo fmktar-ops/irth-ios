@@ -1,0 +1,29 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-26 15:33:41.989 Df App[16680:c531] [com.apple.KeyboardArbiter:Client] RX sceneBecameFocused:(null)
+2026-12-26 15:33:42.175 E  App[16680:c641] [com.apple.coreaudio:AMCP]  72195          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 15:33:44.759 E  App[16680:c641] [com.apple.coreaudio:AMCP]  72195          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 15:33:44.760 E  App[16680:c641] [com.apple.coreaudio:AMCP]  72195          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 15:33:44.760 E  App[16680:c641] [com.apple.coreaudio:AMCP]  72195          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 15:33:45.653 E  App[16680:c641] [com.apple.coreaudio:AMCP]  72195          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 15:33:50.915 E  App[16680:c641] [com.apple.coreaudio:AMCP]  72195          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 15:33:51.814 E  App[16680:c641] [com.apple.coreaudio:AMCP]  72195          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 15:33:53.990 E  App[16680:c641] [com.apple.coreaudio:AMCP]  72195          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 15:34:01.292 E  App[16680:c641] [com.apple.coreaudio:AMCP]  72195          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 15:34:01.413 E  App[16680:c641] [com.apple.coreaudio:AMCP]  72195          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 15:34:01.693 E  App[16680:c641] [com.apple.coreaudio:AMCP]  72195          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 15:34:01.820 E  App[16680:c641] [com.apple.coreaudio:AMCP]  72195          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 15:34:01.992 E  App[16680:c641] [com.apple.coreaudio:AMCP]  72195          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 15:34:02.543 E  App[16680:c641] [com.apple.coreaudio:AMCP]  72195          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 15:34:03.095 E  App[16680:c641] [com.apple.coreaudio:AMCP]  72195          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 15:34:03.102 E  App[16680:c641] [com.apple.coreaudio:AMCP]  72195          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 15:34:03.876 E  App[16680:c641] [com.apple.coreaudio:AMCP]  72195          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 15:34:04.111 E  App[16680:c641] [com.apple.coreaudio:AMCP]  72195          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 15:34:06.363 E  App[16680:c641] [com.apple.coreaudio:AMCP]  72195          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 15:34:06.530 E  App[16680:c641] [com.apple.coreaudio:AMCP]  72195          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 15:34:09.227 E  App[16680:c641] [com.apple.coreaudio:AMCP]  72195          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 15:34:11.365 E  App[16680:c641] [com.apple.coreaudio:AMCP]  72195          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 15:34:12.113 E  App[16680:c641] [com.apple.coreaudio:AMCP]  72195          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 15:34:22.023 E  App[16680:c641] [com.apple.coreaudio:AMCP]  72195          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 15:34:22.464 E  App[16680:c641] [com.apple.coreaudio:AMCP]  72195          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-26 15:35:10.139 Df App[16680:c97a] [com.apple.Safari.SafeBrowsing:Database] Service did finish database update with protection type 1 and provider 1
+2026-12-26 15:35:10.139 Df App[16680:c97a] [com.apple.Safari.SafeBrowsing:Database] Service did finish database update with protection type 1 and provider 1
