@@ -46,6 +46,18 @@ def finish(code):
     sys.exit(code)
 
 
+# 0. Status only (read-only): list the versions and the latest builds.
+if MODE == "status":
+    v = call("GET", f"/v1/apps/{APP_ID}/appStoreVersions?filter[platform]=IOS&limit=5")
+    for x in v.get("data", []):
+        a = x["attributes"]; say(f"Version {a['versionString']}: {a.get('appStoreState')} created {a.get('createdDate','')[:10]}")
+    bl = call("GET", f"/v1/builds?filter[app]={APP_ID}&sort=-uploadedDate&limit=5&include=preReleaseVersion")
+    pv = {i["id"]: i["attributes"]["version"] for i in bl.get("included", [])}
+    for x in bl.get("data", []):
+        a = x["attributes"]; r = x["relationships"]["preReleaseVersion"]["data"]
+        say(f"Build {a['version']} ({pv.get(r['id'] if r else '', '?')}): {a.get('processingState')} uploaded {a.get('uploadedDate','')[:16]}")
+    finish(0)
+
 # 1. The build
 b = call("GET", f"/v1/builds?filter[app]={APP_ID}&filter[version]={BUILD}&filter[preReleaseVersion.version]={VERSION}&limit=5")
 if not b.get("data"):
